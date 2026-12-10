@@ -1,0 +1,29 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+secrets.json
+
+# Logs & temporary files
+*.log
+*.tmp
+*.bak
+node_modules/
+dist/
+build/
+*.crx
+*.zip

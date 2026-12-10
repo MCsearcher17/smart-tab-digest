@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Tab Digest</title>
+  <link rel="stylesheet" href="sidepanel.css">
+  <script src="sidepanel.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="Smart Tab Digest" class="brand-icon" width="24" height="24">
+        <h1 class="brand-title">Smart Tab Digest</h1>
+      </div>
+      <div class="header-actions">
+        <button id="copy-markdown-btn" class="icon-text-btn" type="button" disabled title="Tüm özeti Markdown olarak kopyala">
+          <svg class="btn-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>Özeti Kopyala</span>
+        </button>
+        <button id="settings-toggle-btn" class="icon-btn" type="button" aria-expanded="false" aria-controls="settings-panel" title="Ayarlar">
+          <svg class="btn-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span class="sr-only">Ayarlar</span>
+        </button>
+      </div>
+    </header>
+
+    <section id="settings-panel" class="settings-panel" hidden>
+      <div class="settings-card">
+        <div class="field-group">
+          <label for="provider-select" class="field-label">Yapay Zeka Sağlayıcısı</label>
+          <select id="provider-select" class="field-control">
+            <option value="gemini">Gemini (Google AI Studio)</option>
+            <option value="vertex">Vertex AI Express</option>
+            <option value="openai">OpenAI Uyumlu API</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="api-key-input" class="field-label">API Anahtarı</label>
+          <input id="api-key-input" class="field-control" type="password" placeholder="API anahtarınızı girin..." autocomplete="off">
+        </div>
+
+        <div id="gemini-fields" class="field-group">
+          <label for="gemini-model-input" class="field-label">Gemini Modeli</label>
+          <input id="gemini-model-input" class="field-control" type="text" list="gemini-model-suggestions" placeholder="gemini-3.5-flash-lite" autocomplete="off">
+          <datalist id="gemini-model-suggestions">
+            <option value="gemini-3.5-flash-lite"></option>
+            <option value="gemini-3.6-flash"></option>
+            <option value="gemini-4-hydrogen"></option>
+            <option value="gemini-2.5-flash-lite"></option>
+            <option value="gemini-2.5-flash"></option>
+          </datalist>
+        </div>
+
+        <div id="openai-fields" class="openai-fields" hidden>
+          <div class="field-group">
+            <label for="endpoint-input" class="field-label">API Endpoint</label>
+            <input id="endpoint-input" class="field-control" type="url" placeholder="https://api.openai.com/v1/chat/completions" autocomplete="off">
+          </div>
+          <div class="field-group">
+            <label for="model-input" class="field-label">Model Adı</label>
+            <input id="model-input" class="field-control" type="text" placeholder="gpt-4o-mini" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="settings-footer">
+          <button id="save-settings-btn" class="primary-sm-btn" type="button">Kaydet</button>
+          <span id="settings-status" class="settings-status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <main class="main-content">
+      <section class="action-section">
+        <div class="action-row">
+          <button id="analyze-btn" class="analyze-btn" type="button">
+            <svg class="btn-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"></path>
+            </svg>
+            <span>Sekmeleri Analiz Et ve Grupla</span>
+          </button>
+          <button id="force-refresh-btn" class="refresh-btn" type="button" title="Önbelleği temizle ve tüm sekmeleri sıfırdan analiz et" aria-label="Sıfırdan yeniden analiz et">
+            <svg class="btn-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="action-meta">
+          <span id="tab-count-badge" class="tab-count-badge">Açık sekmeler analiz için hazır</span>
+        </div>
+      </section>
+
+      <div id="alert-box" class="alert-box" role="alert" hidden>
+        <span id="alert-message" class="alert-message"></span>
+        <button id="alert-close-btn" class="alert-close-btn" type="button" aria-label="Uyarıyı kapat">&times;</button>
+      </div>
+
+      <section id="loading-state" class="loading-state" hidden aria-live="polite">
+        <div class="loading-banner">
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="loading-text" class="loading-text">Sekmeler analiz ediliyor...</span>
+        </div>
+        <div class="skeleton-list" aria-hidden="true">
+          <div class="skeleton-card">
+            <div class="skeleton-line skeleton-title"></div>
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line skeleton-short"></div>
+          </div>
+          <div class="skeleton-card">
+            <div class="skeleton-line skeleton-title"></div>
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line skeleton-short"></div>
+          </div>
+          <div class="skeleton-card">
+            <div class="skeleton-line skeleton-title"></div>
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line skeleton-short"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="empty-state" class="empty-state">
+        <div class="empty-illustration" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="10" width="22" height="8" rx="3"></rect>
+            <rect x="6" y="16" width="36" height="24" rx="4"></rect>
+            <path d="M13 25h12"></path>
+            <path d="M13 31h20"></path>
+          </svg>
+        </div>
+        <h2 class="empty-title">Sekmelerinizi düzenlemeye hazır mısınız?</h2>
+        <p class="empty-description">
+          Açık sekmelerinizin içeriklerini analiz etmek, konularına göre otomatik sekme grupları oluşturmak ve her sayfa için 2 cümlelik özet görmek için yukarıdaki düğmeye tıklayın.
+        </p>
+        <p class="empty-hint">
+          İlk kullanımda sağ üstteki <strong>Ayarlar</strong> simgesinden API anahtarınızı eklemeyi unutmayın.
+        </p>
+      </section>
+
+      <section id="results-container" class="results-container" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
