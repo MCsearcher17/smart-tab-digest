@@ -1,4 +1,4 @@
-# Smart Tab Digest (v1.0.0)
+# Smart Tab Digest (v1.1.0)
 
 A modern **Chrome Extension (Manifest V3)** built with pure Vanilla HTML5, CSS3, and ES6+ JavaScript that analyzes your open browser tabs with AI, groups them deterministically into real Chrome Tab Groups, and generates concise 2-sentence summaries for every tab.
 
@@ -8,11 +8,11 @@ A modern **Chrome Extension (Manifest V3)** built with pure Vanilla HTML5, CSS3,
 
 ## Features / Özellikler
 
-- **Chrome Side Panel UI (Dark Mode):** Opens directly in Chrome's native Side Panel with an eye-friendly dark theme, accordion group cards, live tab counter, and loading skeletons.
-- **Deterministic AI Grouping:** Uses a canonical 8-category taxonomy with fixed Chrome tab group colors (`blue`, `red`, `green`, `purple`, `yellow`, `cyan`, `pink`, `grey`) and domain-level stability rules so repeated runs stay consistent.
-- **2-Sentence Summaries:** Extracts clean page text (`content.js`) with per-tab timeout protection (handles sleeping/frozen tabs gracefully) and summarizes every tab in a single batch AI request.
-- **Smart Caching & Group Reuse:** Caches unchanged `(URL, title)` results in `chrome.storage.local` to save API quota and reuses existing Chrome tab groups instead of creating duplicates. Includes a one-click **Force Refresh (`↻`)** button.
-- **Flexible AI Providers:** Supports **Gemini (Google AI Studio)** (`gemini-3.5-flash-lite`, `gemini-3.6-flash`, `gemini-4-hydrogen`, etc.), **Vertex AI Express**, and **OpenAI-compatible** endpoints.
+- **Chrome Side Panel UI (Dark Mode):** Opens directly in Chrome's native Side Panel with an eye-friendly dark theme, accordion group cards, dedicated full-focus Settings view, document-style Markdown export icon, and loading skeletons.
+- **5 Intent-Based Categories & Fixed Ordering:** Groups tabs deterministically from left to right in Chrome's tab bar in a fixed order: `Geliştirme & Teknoloji` → `Öğrenme & Araştırma` → `Finans & Alışveriş` → `Genel` → `Medya & Eğlence`.
+- **Semantic Extraction & 2-Sentence Summaries:** Extracts structured page signals (`og:site_name`, `meta description`, `h1/h2`, `<main>/<article>`) with per-tab timeout protection and summarizes every tab in a single batch AI request.
+- **Manual Override, One-Click Ungroup & Smart Sync:** Reassign any tab's category from its card (remembered for single-purpose domains), remove all extension-created Chrome tab groups in one click without closing tabs, and skip redundant regrouping when tabs are already synced.
+- **Resilient AI Providers:** Clickable Gemini model selector (`gemini-3.5-flash-lite`, `gemini-3.6-flash`, `gemini-4-hydrogen`, `gemini-2.5-flash-lite`) with automatic retry & fallback on 503 spikes, plus Vertex AI Express and OpenAI-compatible support.
 - **One-Click Markdown Export:** Copy all grouped tab links and summaries to your clipboard in clean Markdown format.
 
 ---
