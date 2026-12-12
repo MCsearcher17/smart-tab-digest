@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Smart Tab Digest",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Açık tarayıcı sekmelerini yapay zeka ile analiz eder, konularına göre gruplar ve 2 cümlelik özetler çıkarır.",
   "permissions": [
     "tabs",
@@ -9,13 +9,16 @@
     "scripting",
     "activeTab",
     "storage",
-    "sidePanel"
+    "sidePanel",
+    "alarms",
+    "notifications"
   ],
   "host_permissions": [
     "<all_urls>"
   ],
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "background.js",
+    "type": "module"
   },
   "side_panel": {
     "default_path": "sidepanel.html"
@@ -26,6 +29,22 @@
       "16": "icons/icon16.png",
       "48": "icons/icon48.png",
       "128": "icons/icon128.png"
+    }
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+D",
+        "mac": "Alt+Shift+D"
+      },
+      "description": "Smart Tab Digest yan panelini aç"
+    },
+    "silent-group-tabs": {
+      "suggested_key": {
+        "default": "Alt+Shift+G",
+        "mac": "Alt+Shift+G"
+      },
+      "description": "Tüm açık sekmeleri yan paneli açmadan arka planda sessizce grupla"
     }
   },
   "icons": {

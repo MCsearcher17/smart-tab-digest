@@ -1,4 +1,4 @@
-# Smart Tab Digest (v1.1.0)
+# Smart Tab Digest (v1.2.0)
 
 A modern **Chrome Extension (Manifest V3)** built with pure Vanilla HTML5, CSS3, and ES6+ JavaScript that analyzes your open browser tabs with AI, groups them deterministically into real Chrome Tab Groups, and generates concise 2-sentence summaries for every tab.
 
@@ -8,7 +8,12 @@ A modern **Chrome Extension (Manifest V3)** built with pure Vanilla HTML5, CSS3,
 
 ## Features / Özellikler
 
-- **Chrome Side Panel UI (Dark Mode):** Opens directly in Chrome's native Side Panel with an eye-friendly dark theme, accordion group cards, dedicated full-focus Settings view, document-style Markdown export icon, and loading skeletons.
+- **Workspaces (Save & Restore):** Save grouped tabs as named sessions (e.g., *"Tez Araştırması"*) to **Local Storage** (`chrome.storage.local`) or **Cloud** (`chrome.storage.sync`) and restore all tabs with their exact group names, colors, and fixed left-to-right order in one click.
+- **Auto-Suspend (Tab Suspender):** Automatically discard idle background tabs (`chrome.tabs.discard`) after a configurable timeout (15m / 30m / 1h / 2h) while protecting active, pinned, and audible tabs, and display a live **"Uyuyor"** badge on suspended tab cards.
+- **Keyboard Shortcuts (`commands` API):**
+  - `Alt + Shift + D` — Open the Smart Tab Digest Side Panel.
+  - `Alt + Shift + G` — Silently group all open tabs in the background without opening the Side Panel and show a desktop notification with the result (or notify if tabs are already grouped).
+- **Chrome Side Panel UI (Dark Mode):** Clean, sectioned Settings view (**Yapay Zeka & API**, **Otomatik Uyku Modu**, **Kısayollar**), accordion group cards, document-style Markdown export icon, and loading skeletons.
 - **5 Intent-Based Categories & Fixed Ordering:** Groups tabs deterministically from left to right in Chrome's tab bar in a fixed order: `Geliştirme & Teknoloji` → `Öğrenme & Araştırma` → `Finans & Alışveriş` → `Genel` → `Medya & Eğlence`.
 - **Semantic Extraction & 2-Sentence Summaries:** Extracts structured page signals (`og:site_name`, `meta description`, `h1/h2`, `<main>/<article>`) with per-tab timeout protection and summarizes every tab in a single batch AI request.
 - **Manual Override, One-Click Ungroup & Smart Sync:** Reassign any tab's category from its card (remembered for single-purpose domains), remove all extension-created Chrome tab groups in one click without closing tabs, and skip redundant regrouping when tabs are already synced.
@@ -21,12 +26,13 @@ A modern **Chrome Extension (Manifest V3)** built with pure Vanilla HTML5, CSS3,
 
 ```text
 smart-tab-digest/
-├── manifest.json       # Manifest V3 configuration & permissions
-├── background.js       # Service Worker (Side Panel behavior & tab events)
-├── content.js          # Clean page text extractor (first 1,500 chars)
-├── sidepanel.html      # Side Panel markup
-├── sidepanel.css       # Dark Mode styles, accordions & animations
-├── sidepanel.js        # API calls, deterministic grouping, caching & DOM logic
+├── manifest.json       # Manifest V3 configuration, permissions & commands
+├── engine.js           # Shared ES module: AI analysis, caching & tab grouping
+├── background.js       # Service Worker (shortcuts, notifications & auto-suspend)
+├── content.js          # Semantic page extractor (meta, headings & main text)
+├── sidepanel.html      # Side Panel markup (Main, Workspaces & Settings)
+├── sidepanel.css       # Dark Mode styles, accordions, badges & animations
+├── sidepanel.js        # Side Panel UI, Workspaces & live tab state
 ├── icons/              # Extension icons (16x16, 48x48, 128x128 PNG + SVG)
 ├── .gitignore
 └── README.md

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Smart Tab Digest</title>
   <link rel="stylesheet" href="sidepanel.css">
-  <script src="sidepanel.js" defer></script>
+  <script type="module" src="sidepanel.js"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -25,6 +25,14 @@
           </svg>
           <span>Özeti Kopyala</span>
         </button>
+        <button id="workspaces-toggle-btn" class="icon-btn" type="button" aria-expanded="false" aria-controls="workspaces-panel" title="Çalışma Alanları">
+          <svg class="btn-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+          <span class="sr-only">Çalışma Alanları</span>
+        </button>
         <button id="settings-toggle-btn" class="icon-btn" type="button" aria-expanded="false" aria-controls="settings-panel" title="Ayarlar">
           <svg class="btn-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="3"></circle>
@@ -37,38 +45,77 @@
 
     <section id="settings-panel" class="settings-panel" hidden>
       <div class="settings-card">
-        <div class="field-group">
-          <label for="provider-select" class="field-label">Yapay Zeka Sağlayıcısı</label>
-          <select id="provider-select" class="field-control">
-            <option value="gemini">Gemini (Google AI Studio)</option>
-            <option value="vertex">Vertex AI Express</option>
-            <option value="openai">OpenAI Uyumlu API</option>
-          </select>
-        </div>
+        <div class="settings-section">
+          <h3 class="settings-section-title">Yapay Zeka &amp; API</h3>
 
-        <div class="field-group">
-          <label for="api-key-input" class="field-label">API Anahtarı</label>
-          <input id="api-key-input" class="field-control" type="password" placeholder="API anahtarınızı girin..." autocomplete="off">
-        </div>
-
-        <div id="gemini-fields" class="field-group">
-          <label for="gemini-model-select" class="field-label">Gemini Modeli</label>
-          <select id="gemini-model-select" class="field-control">
-            <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (Hızlı &amp; Önerilen)</option>
-            <option value="gemini-3.6-flash">Gemini 3.6 Flash (Dengeli)</option>
-            <option value="gemini-4-hydrogen">Gemini 4 Hydrogen (Yeni Nesil)</option>
-            <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash-Lite (Klasik)</option>
-          </select>
-        </div>
-
-        <div id="openai-fields" class="openai-fields" hidden>
           <div class="field-group">
-            <label for="endpoint-input" class="field-label">API Endpoint</label>
-            <input id="endpoint-input" class="field-control" type="url" placeholder="https://api.openai.com/v1/chat/completions" autocomplete="off">
+            <label for="provider-select" class="field-label">Yapay Zeka Sağlayıcısı</label>
+            <select id="provider-select" class="field-control">
+              <option value="gemini">Gemini (Google AI Studio)</option>
+              <option value="vertex">Vertex AI Express</option>
+              <option value="openai">OpenAI Uyumlu API</option>
+            </select>
           </div>
+
           <div class="field-group">
-            <label for="model-input" class="field-label">Model Adı</label>
-            <input id="model-input" class="field-control" type="text" placeholder="gpt-4o-mini" autocomplete="off">
+            <label for="api-key-input" class="field-label">API Anahtarı</label>
+            <input id="api-key-input" class="field-control" type="password" placeholder="API anahtarınızı girin..." autocomplete="off">
+          </div>
+
+          <div id="gemini-fields" class="field-group">
+            <label for="gemini-model-select" class="field-label">Gemini Modeli</label>
+            <select id="gemini-model-select" class="field-control">
+              <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (Hızlı &amp; Önerilen)</option>
+              <option value="gemini-3.6-flash">Gemini 3.6 Flash (Dengeli)</option>
+              <option value="gemini-4-hydrogen">Gemini 4 Hydrogen (Yeni Nesil)</option>
+              <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash-Lite (Klasik)</option>
+            </select>
+          </div>
+
+          <div id="openai-fields" class="openai-fields" hidden>
+            <div class="field-group">
+              <label for="endpoint-input" class="field-label">API Endpoint</label>
+              <input id="endpoint-input" class="field-control" type="url" placeholder="https://api.openai.com/v1/chat/completions" autocomplete="off">
+            </div>
+            <div class="field-group">
+              <label for="model-input" class="field-label">Model Adı</label>
+              <input id="model-input" class="field-control" type="text" placeholder="gpt-4o-mini" autocomplete="off">
+            </div>
+          </div>
+        </div>
+
+        <hr class="settings-divider">
+
+        <div class="settings-section">
+          <h3 class="settings-section-title">Otomatik Uyku Modu</h3>
+
+          <label class="checkbox-row" for="auto-suspend-toggle">
+            <input id="auto-suspend-toggle" type="checkbox">
+            <span>Tıklanmayan arka plan sekmelerini uyut</span>
+          </label>
+
+          <div id="auto-suspend-minutes-field" class="field-group" hidden>
+            <label for="auto-suspend-minutes" class="field-label">Uyku Süresi</label>
+            <select id="auto-suspend-minutes" class="field-control">
+              <option value="15">15 dakika sonra</option>
+              <option value="30">30 dakika sonra</option>
+              <option value="60">1 saat sonra</option>
+              <option value="120">2 saat sonra</option>
+            </select>
+          </div>
+        </div>
+
+        <hr class="settings-divider">
+
+        <div class="settings-section">
+          <h3 class="settings-section-title">Kısayollar</h3>
+          <div class="shortcut-row">
+            <span class="shortcut-desc">Yan paneli aç</span>
+            <kbd class="shortcut-kbd">Alt + Shift + D</kbd>
+          </div>
+          <div class="shortcut-row">
+            <span class="shortcut-desc">Arka planda sessizce grupla</span>
+            <kbd class="shortcut-kbd">Alt + Shift + G</kbd>
           </div>
         </div>
 
@@ -77,6 +124,37 @@
           <button id="close-settings-btn" class="secondary-sm-btn" type="button">Kapat</button>
           <span id="settings-status" class="settings-status" aria-live="polite"></span>
         </div>
+      </div>
+    </section>
+
+    <section id="workspaces-panel" class="settings-panel" hidden>
+      <div class="settings-card">
+        <div class="panel-header-row">
+          <h2 class="panel-title">Çalışma Alanları</h2>
+          <button id="close-workspaces-btn" class="secondary-sm-btn" type="button">Kapat</button>
+        </div>
+
+        <div class="field-group">
+          <label for="workspace-name-input" class="field-label">Oturum Adı</label>
+          <input id="workspace-name-input" class="field-control" type="text" placeholder="Örn: Tez Araştırması" autocomplete="off">
+        </div>
+
+        <div class="field-group">
+          <label for="workspace-storage-select" class="field-label">Kayıt Konumu</label>
+          <select id="workspace-storage-select" class="field-control">
+            <option value="local">Yerel Hafıza (chrome.storage.local)</option>
+            <option value="sync">Bulut (Chrome Senkronizasyon)</option>
+          </select>
+        </div>
+
+        <div class="settings-footer">
+          <button id="save-workspace-btn" class="primary-sm-btn" type="button">Mevcut Grupları Kaydet</button>
+          <span id="workspace-status" class="settings-status" aria-live="polite"></span>
+        </div>
+
+        <hr class="settings-divider">
+
+        <div id="workspaces-list" class="workspaces-list" aria-live="polite"></div>
       </div>
     </section>
 
